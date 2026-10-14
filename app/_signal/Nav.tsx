@@ -44,6 +44,7 @@ export default function Nav() {
       <nav aria-label="Sections">
         <ul className="s-nav-links">
           <li><a href="#channels">Work</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="#line">Path</a></li>
           <li><a href="#spectrum">Stack</a></li>
           <li><a href="/resume">Résumé</a></li>
