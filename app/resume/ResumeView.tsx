@@ -148,7 +148,7 @@ export default function ResumeView() {
             <header className="rz-head rz-in" style={{ '--d': 0 } as React.CSSProperties}>
               <div>
                 <h1 className="rz-name">{p.name}</h1>
-                <p className="rz-title">{p.title} · React, Next.js, real-time UI</p>
+                <p className="rz-title">{p.title} · React, Next.js, TypeScript, real-time UI</p>
               </div>
               <div className="rz-contact">
                 <ul>
