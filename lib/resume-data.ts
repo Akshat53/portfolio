@@ -8,7 +8,7 @@ export const resumeData = {
     email: 'work.iamakshat@gmail.com',
     phone: '+91-9634780846',
     location: 'Noida, India',
-    portfolio: 'https://akshat-portfolio-xi.vercel.app',
+    portfolio: 'https://iamakshat.in',
     github: 'https://github.com/Akshat53',
     linkedin: 'https://linkedin.com/in/akshat53',
   },
