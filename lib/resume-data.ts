@@ -4,7 +4,7 @@
 export const resumeData = {
   personal: {
     name: 'Akshat Kumar Singh',
-    title: 'Senior Frontend Engineer',
+    title: 'Frontend Engineer',
     email: 'work.iamakshat@gmail.com',
     phone: '+91-9634780846',
     location: 'Noida, India',
@@ -14,7 +14,7 @@ export const resumeData = {
   },
 
   summary:
-    'Results-driven Frontend Engineer with 4+ years of production experience building high-performance, scalable applications. Expert in React.js, Next.js, TypeScript, Java Spring Boot, and real-time systems. Built WorkSyncX, a comprehensive team collaboration platform with full-stack architecture. Specialized in building complex UIs, real-time synchronization, accessible applications, and modern design systems.',
+    'Frontend Engineer with 4+ years building production React, Next.js and TypeScript applications. At SparkTG, built the embeddable WebRTC calling widget used by enterprise clients such as Zomato Nugget and Eternal, and the SparkChat AI chat widget embedded on 100+ client websites with under 500 ms latency and 99.9% uptime. Delivered sparktg.com end to end in Next.js with a 98+ Lighthouse score. Strong in real-time UI (WebRTC, WebSockets), performance, accessibility (WCAG AA) and design systems. Comfortable across the stack with Node.js and PostgreSQL. Open to remote roles.',
 
   experience: [
     {
@@ -172,7 +172,7 @@ export const resumeData = {
   ],
 
   summary_short:
-    'Senior Frontend Engineer | React & Next.js Specialist | Real-time Systems Expert | 3+ Years SaaS Experience',
+    'Frontend Engineer | React, Next.js, TypeScript | Real-time UI (WebRTC, WebSockets) | 4+ Years',
 };
 
 // ATS Keywords (for parsing optimization)
