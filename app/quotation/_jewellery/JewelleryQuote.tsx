@@ -4,9 +4,9 @@ import { resumeData as r } from '@/lib/resume-data';
 import Necklace from './Necklace';
 import './jewellery.css';
 
-// The jewellery theme. White jeweller's paper, one typeface, and a single necklace: the
-// emerald on it is the only colour on the page. Prices sit on the string tags a jeweller
-// ties to each piece, and the three payments are beads on a chain, sized by their share.
+// The jewellery theme. A showroom: a green velvet display with one diamond necklace under
+// the lamp, then two glass-case cards holding the offers. Prices sit on the string tags a
+// jeweller ties to each piece, and the three payments are beads on a chain, sized by share.
 
 const jost = Jost({ subsets: ['latin'], variable: '--font-qj', display: 'swap' });
 
@@ -110,6 +110,18 @@ export default function JewelleryQuote({ q, slug }: { q: Quotation; slug: string
             </dl>
           </div>
         </section>
+
+        <div className="qj-bar">
+          <p className="qj-bar-sum">
+            {q.items.map((it, n) => (
+              <span key={it.name}>
+                {n > 0 && <span className="qj-bar-plus"> + </span>}
+                <b><Rupees>{it.price}</Rupees></b> {it.unit}
+              </span>
+            ))}
+          </p>
+          <a className="qj-bar-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">Accept on WhatsApp</a>
+        </div>
       </main>
 
       <footer className="qj-close">

@@ -37,7 +37,7 @@ export const quotations: Record<string, Quotation> = {
       {
         name: 'The online store and its two dashboards',
         summary: 'Built once, yours to keep.',
-        price: '2,00,000',
+        price: '1,50,000',
         unit: 'one-time',
         groups: [
           {
@@ -85,7 +85,7 @@ export const quotations: Record<string, Quotation> = {
       {
         name: 'Instagram and Facebook ads',
         summary: 'Run and looked after every month.',
-        price: '25,000',
+        price: '20,000',
         unit: 'a month',
         groups: [
           {
@@ -114,9 +114,9 @@ export const quotations: Record<string, Quotation> = {
       },
     ],
     payment: [
-      { percent: 40, amount: '80,000', when: 'to begin' },
-      { percent: 30, amount: '60,000', when: 'when you approve the store design' },
-      { percent: 30, amount: '60,000', when: 'before the store goes live' },
+      { percent: 40, amount: '60,000', when: 'to begin' },
+      { percent: 30, amount: '45,000', when: 'when you approve the store design' },
+      { percent: 30, amount: '45,000', when: 'before the store goes live' },
     ],
     paymentNote: 'Ads are billed monthly in advance, starting the month the store is live.',
     timeline:
