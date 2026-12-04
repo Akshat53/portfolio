@@ -49,21 +49,32 @@ export default function JewelleryQuote({ q, slug }: { q: Quotation; slug: string
         <section className="qj-pieces" aria-label="What is included and what it costs">
           {q.items.map((it) => (
             <article key={it.name} className="qj-piece">
-              <h2 className="qj-h2">{it.name}</h2>
-              <p className="qj-summary">{it.summary}</p>
-              <p className="qj-tag">
-                <svg className="qj-tag-string" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
-                  <path d="M 50 43 C 30 52 2 40 12 3" />
-                </svg>
-                <span className="qj-tag-card">
-                  <span className="qj-tag-eye" aria-hidden="true" />
-                  <span className="qj-tag-price"><Rupees>{it.price}</Rupees></span>
-                  <span className="qj-tag-unit">{it.unit}</span>
-                </span>
-              </p>
-              <ul className="qj-includes">
-                {it.includes.map((line) => <li key={line}>{line}</li>)}
-              </ul>
+              <div className="qj-piece-head">
+                <div>
+                  <h2 className="qj-h2">{it.name}</h2>
+                  <p className="qj-summary">{it.summary}</p>
+                </div>
+                <p className="qj-tag">
+                  <svg className="qj-tag-string" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
+                    <path d="M 50 43 C 30 52 2 40 12 3" />
+                  </svg>
+                  <span className="qj-tag-card">
+                    <span className="qj-tag-eye" aria-hidden="true" />
+                    <span className="qj-tag-price"><Rupees>{it.price}</Rupees></span>
+                    <span className="qj-tag-unit">{it.unit}</span>
+                  </span>
+                </p>
+              </div>
+              <div className="qj-groups">
+                {it.groups.map((g) => (
+                  <div key={g.title}>
+                    <h3 className="qj-group-h">{g.title}</h3>
+                    <ul className="qj-includes">
+                      {g.lines.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </article>
           ))}
         </section>

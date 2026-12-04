@@ -15,7 +15,7 @@ export type Quotation = {
     summary: string;
     price: string;
     unit: string;
-    includes: string[];
+    groups: { title: string; lines: string[] }[];
   }[];
   payment: { percent: number; amount: string; when: string }[];
   paymentNote: string;
@@ -32,52 +32,98 @@ export const quotations: Record<string, Quotation> = {
     validUntil: '19 December 2026',
     headline: 'An online showroom for your jewellery, and the ads that fill it.',
     intro:
-      'A store where customers can browse every piece, order and pay from their phone. Then Instagram and Facebook ads, looked after every month, to bring the right people in.',
+      'A full store your customers can browse, order and pay on, with a dashboard for you and an account for every buyer. Then Instagram and Facebook ads, looked after every month, to bring the right people in.',
     items: [
       {
-        name: 'The online store',
+        name: 'The online store and its two dashboards',
         summary: 'Built once, yours to keep.',
-        price: '75,000',
+        price: '2,00,000',
         unit: 'one-time',
-        includes: [
-          'Designed around your brand, made for the phone first',
-          'Home, collections, product, cart, checkout, about, contact and policy pages',
-          'Up to 50 pieces added for you from your photos and details',
-          'UPI, cards, net banking and cash on delivery',
-          'WhatsApp button on every piece',
-          'Admin panel to add pieces, change prices and stock, and see orders',
-          'Order emails to you and to the customer',
-          'Basic Google search setup',
-          'Two rounds of design changes, a walkthrough, and 30 days of support after launch',
+        groups: [
+          {
+            title: 'The store your customers see',
+            lines: [
+              'Designed around your brand, made for the phone first',
+              'Home, collections, product, cart, checkout and policy pages',
+              'Search, and filters by category and price',
+              'UPI, cards, net banking and cash on delivery',
+              'WhatsApp button on every piece',
+            ],
+          },
+          {
+            title: 'Admin dashboard, for you',
+            lines: [
+              'Add and edit pieces, prices, photos and stock',
+              'Every order from payment to dispatch, with invoices',
+              'Coupons and offers',
+              'Customer list with order history',
+              'Sales reports by day, month and piece',
+            ],
+          },
+          {
+            title: 'Customer dashboard, for your buyers',
+            lines: [
+              'Sign in with phone number or email',
+              'Orders and delivery tracking',
+              'Saved addresses and wishlist',
+              'Invoices to download',
+              'Return and exchange requests',
+            ],
+          },
+          {
+            title: 'Also included',
+            lines: [
+              'Up to 50 pieces added for you from your photos and details',
+              'Order emails to you and to the customer',
+              'Basic Google search setup',
+              'Two rounds of design changes and a walkthrough',
+              '30 days of support after launch',
+            ],
+          },
         ],
       },
       {
         name: 'Instagram and Facebook ads',
         summary: 'Run and looked after every month.',
-        price: '15,000',
+        price: '25,000',
         unit: 'a month',
-        includes: [
-          'Ad account, Meta Pixel and product catalogue set up',
-          'Campaigns planned and run on both platforms',
-          'Up to 8 ad creatives a month from your photos and videos',
-          'Targeting by city, age and interest',
-          'Checked and adjusted every week',
-          'A one-page report each month: spend, reach, orders',
-          'Month to month, no lock-in. Stop with 15 days of notice',
+        groups: [
+          {
+            title: 'Set up once',
+            lines: [
+              'Ad account, Meta Pixel and product catalogue',
+              'Audiences by city, age and interest',
+            ],
+          },
+          {
+            title: 'Every month',
+            lines: [
+              'Campaigns planned and run on both platforms',
+              'Up to 12 ad creatives from your photos and videos',
+              'Checked and adjusted every week',
+            ],
+          },
+          {
+            title: 'So you know what it did',
+            lines: [
+              'A one-page report every fortnight: spend, reach, orders',
+              'Month to month, no lock-in. Stop with 15 days of notice',
+            ],
+          },
         ],
       },
     ],
     payment: [
-      { percent: 50, amount: '37,500', when: 'to begin' },
-      { percent: 30, amount: '22,500', when: 'when you approve the design' },
-      { percent: 20, amount: '15,000', when: 'before the store goes live' },
+      { percent: 40, amount: '80,000', when: 'to begin' },
+      { percent: 30, amount: '60,000', when: 'when you approve the store design' },
+      { percent: 30, amount: '60,000', when: 'before the store goes live' },
     ],
     paymentNote: 'Ads are billed monthly in advance, starting the month the store is live.',
     timeline:
-      'Three to four weeks from the day I have your logo, photos and product details. Ads start once the store is live.',
+      'Six to eight weeks from the day I have your logo, photos and product details. Ads start once the store is live.',
     yours: [
       { what: 'Domain and hosting', detail: 'Bought and renewed by you. I connect them at no charge.' },
-      { what: 'Ad budget', detail: 'Paid by you straight to Meta. ₹15,000 a month or more is a sensible start.' },
+      { what: 'Ad budget', detail: 'Paid by you straight to Meta. ₹20,000 a month or more is a sensible start.' },
       { what: 'Payment gateway and courier fees', detail: 'Charged by those companies on each order.' },
       { what: 'Photos and product details', detail: 'Supplied by you.' },
     ],
