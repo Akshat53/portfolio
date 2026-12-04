@@ -1,27 +1,17 @@
-import { Bodoni_Moda, Hanken_Grotesk } from 'next/font/google';
+import { Jost } from 'next/font/google';
 import type { Quotation } from '@/lib/quotations';
 import { resumeData as r } from '@/lib/resume-data';
 import Necklace from './Necklace';
 import './jewellery.css';
 
-// The jewellery theme. The page is a jeweller's box: a velvet lid with one necklace laid on
-// it, and a satin tray inside holding the two pieces of work and what they cost.
+// The jewellery theme. White jeweller's paper, one typeface, and a single necklace: the
+// emerald on it is the only colour on the page. Prices sit on the string tags a jeweller
+// ties to each piece, and the three payments are beads on a chain, sized by their share.
 
-const display = Bodoni_Moda({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-qj-display',
-  display: 'swap',
-});
-const text = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-qj-text', display: 'swap' });
+const jost = Jost({ subsets: ['latin'], variable: '--font-qj', display: 'swap' });
 
 function Rupees({ children }: { children: string }) {
-  return (
-    <span className="qj-rupees">
-      <span className="qj-rs">₹</span>
-      {children}
-    </span>
-  );
+  return <span className="qj-rupees">₹{children}</span>;
 }
 
 export default function JewelleryQuote({ q, slug }: { q: Quotation; slug: string }) {
@@ -33,36 +23,43 @@ export default function JewelleryQuote({ q, slug }: { q: Quotation; slug: string
   )}`;
 
   return (
-    <div className={`qj ${display.variable} ${text.variable}`}>
-      <header className="qj-lid">
+    <div className={`qj ${jost.variable}`}>
+      <header className="qj-hero">
         <div className="qj-top">
-          <a className="qj-by" href="/">Akshat Kumar Singh</a>
+          <a className="qj-by" href="/">{p.name}</a>
           <a className="qj-get" href={pdf} download={`Quotation-${q.ref}.pdf`}>Download PDF</a>
         </div>
 
-        <Necklace />
-
-        <div className="qj-title">
-          <p className="qj-for">A quotation for {q.client}</p>
-          <h1 className="qj-h1">{q.headline}</h1>
-          <p className="qj-intro">{q.intro}</p>
+        <div className="qj-hero-grid">
+          <div className="qj-title">
+            <p className="qj-for">Quotation for {q.client}</p>
+            <h1 className="qj-h1">{q.headline}</h1>
+            <p className="qj-intro">{q.intro}</p>
+            <dl className="qj-facts">
+              <div><dt>Dated</dt><dd>{q.date}</dd></div>
+              <div><dt>Valid until</dt><dd>{q.validUntil}</dd></div>
+              <div><dt>Reference</dt><dd>{q.ref}</dd></div>
+            </dl>
+          </div>
+          <Necklace />
         </div>
-
-        <dl className="qj-facts">
-          <div><dt>Dated</dt><dd>{q.date}</dd></div>
-          <div><dt>Valid until</dt><dd>{q.validUntil}</dd></div>
-          <div><dt>Reference</dt><dd>{q.ref}</dd></div>
-        </dl>
       </header>
 
-      <main className="qj-tray">
+      <main className="qj-main">
         <section className="qj-pieces" aria-label="What is included and what it costs">
           {q.items.map((it) => (
             <article key={it.name} className="qj-piece">
               <h2 className="qj-h2">{it.name}</h2>
               <p className="qj-summary">{it.summary}</p>
-              <p className="qj-price">
-                <Rupees>{it.price}</Rupees> <span className="qj-unit">{it.unit}</span>
+              <p className="qj-tag">
+                <svg className="qj-tag-string" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
+                  <path d="M 50 43 C 30 52 2 40 12 3" />
+                </svg>
+                <span className="qj-tag-card">
+                  <span className="qj-tag-eye" aria-hidden="true" />
+                  <span className="qj-tag-price"><Rupees>{it.price}</Rupees></span>
+                  <span className="qj-tag-unit">{it.unit}</span>
+                </span>
               </p>
               <ul className="qj-includes">
                 {it.includes.map((line) => <li key={line}>{line}</li>)}
@@ -105,22 +102,24 @@ export default function JewelleryQuote({ q, slug }: { q: Quotation; slug: string
       </main>
 
       <footer className="qj-close">
-        <h2 className="qj-close-h">Shall we begin?</h2>
-        <p className="qj-close-p">
-          Say yes on WhatsApp and I will send the details for the advance. Questions first are welcome.
-        </p>
-        <div className="qj-actions">
-          <a className="qj-btn qj-btn-foil" href={whatsapp} target="_blank" rel="noopener noreferrer">
-            Accept on WhatsApp
-          </a>
-          <a className="qj-btn" href={pdf} download={`Quotation-${q.ref}.pdf`}>Download the quotation</a>
+        <div className="qj-close-in">
+          <h2 className="qj-close-h">Shall we begin?</h2>
+          <p className="qj-close-p">
+            Say yes on WhatsApp and I will send the details for the advance. Questions first are welcome.
+          </p>
+          <div className="qj-actions">
+            <a className="qj-btn qj-btn-solid" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              Accept on WhatsApp
+            </a>
+            <a className="qj-btn" href={pdf} download={`Quotation-${q.ref}.pdf`}>Download the quotation</a>
+          </div>
+          <address className="qj-sign">
+            <span className="qj-sign-name">{p.name}</span>
+            <a href={`tel:+${tel}`}>{p.phone}</a>
+            <a href={`mailto:${p.email}`}>{p.email}</a>
+            <a href="/">iamakshat.in</a>
+          </address>
         </div>
-        <address className="qj-sign">
-          <span className="qj-sign-name">{p.name}</span>
-          <a href={`tel:+${tel}`}>{p.phone}</a>
-          <a href={`mailto:${p.email}`}>{p.email}</a>
-          <a href="/">iamakshat.in</a>
-        </address>
       </footer>
     </div>
   );

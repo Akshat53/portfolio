@@ -2,12 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 
-// The hero necklace: a bead chain with one brilliant-cut stone. The stone is drawn facet by
+// The hero necklace: a fine bead chain falling to one emerald. The stone is drawn facet by
 // facet, and each facet is shaded from the direction of the light, which follows the pointer.
 // Server-rendered with the light at the top left, so it is complete without JavaScript.
 
-const R = 46; // stone radius, in viewBox units
-const CY = 20 + R; // stone centre, below the bail
+const R = 58; // stone radius, in viewBox units
+const CY = 22 + R; // stone centre, below the bail
 const REST = 318; // resting light direction, degrees clockwise from the top
 
 type Facet = { pts: string; az: number; ring: 0 | 1 | 2 | 3; i: number };
@@ -34,11 +34,11 @@ const FACETS: Facet[] = (() => {
   return out;
 })();
 
-// shadow picks up the velvet, mid is champagne, light is near white
+// emerald: deep in shadow, saturated in the body, pale where it throws the light back
 const STOPS: [number, number, number][] = [
-  [118, 62, 92],
-  [233, 208, 164],
-  [255, 252, 244],
+  [5, 52, 39],
+  [17, 128, 92],
+  [196, 245, 222],
 ];
 const mix = (a: number[], b: number[], t: number) => a.map((v, n) => Math.round(v + (b[n] - v) * t));
 
@@ -48,16 +48,18 @@ function shade(f: Facet, light: number) {
   const bounce = Math.max(0, Math.cos(2 * d)) ** 3; // light returning from the far side of the stone
   const grain = ((f.i * 37) % 11) / 11 - 0.5;
   let v: number;
-  if (f.ring === 0) v = 0.7 + 0.12 * Math.cos(d * 0.5);
-  else if (f.ring === 1) v = 0.34 + 0.5 * direct + 0.22 * bounce;
-  else if (f.ring === 2) v = 0.22 + 0.62 * direct + 0.14 * bounce;
-  else v = 0.16 + 0.5 * direct + 0.34 * bounce;
+  if (f.ring === 0) v = 0.5 + 0.1 * Math.cos(d * 0.5);
+  else if (f.ring === 1) v = 0.3 + 0.52 * direct + 0.2 * bounce;
+  else if (f.ring === 2) v = 0.2 + 0.6 * direct + 0.14 * bounce;
+  else v = 0.12 + 0.5 * direct + 0.32 * bounce;
   v = Math.min(1, Math.max(0, v + grain * 0.12));
   const c = v < 0.5 ? mix(STOPS[0], STOPS[1], v * 2) : mix(STOPS[1], STOPS[2], (v - 0.5) * 2);
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
-const CHAIN = 'M -30 -10 Q 600 390 1230 -10';
+// the two sides of the chain, falling from above the page to the clasp of the pendant
+const LEFT = 'M 40 -12 C 120 170 240 290 300 318';
+const RIGHT = 'M 560 -12 C 480 170 360 290 300 318';
 
 export default function Necklace() {
   const stone = useRef<SVGGElement>(null);
@@ -108,31 +110,27 @@ export default function Necklace() {
   }, []);
 
   return (
-    <svg className="qj-necklace" viewBox="0 0 1200 330" aria-hidden="true" focusable="false">
+    <svg className="qj-necklace" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
       <defs>
-        <mask id="qj-lay" maskUnits="userSpaceOnUse" x="-40" y="-20" width="1280" height="370">
-          <path className="qj-lay" d={CHAIN} pathLength={1} fill="none" stroke="#fff" strokeWidth="14" />
+        <mask id="qj-fall" maskUnits="userSpaceOnUse" x="0" y="-20" width="600" height="360">
+          <path className="qj-fall" d={LEFT} pathLength={1} fill="none" stroke="#fff" strokeWidth="14" />
+          <path className="qj-fall" d={RIGHT} pathLength={1} fill="none" stroke="#fff" strokeWidth="14" />
         </mask>
-        <radialGradient id="qj-halo">
-          <stop offset="0" stopColor="#f3d9a4" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#f3d9a4" stopOpacity="0" />
-        </radialGradient>
+        <linearGradient id="qj-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e2c27a" />
+          <stop offset="0.5" stopColor="#b8893a" />
+          <stop offset="1" stopColor="#8f6a26" />
+        </linearGradient>
       </defs>
-      <path
-        d={CHAIN}
-        mask="url(#qj-lay)"
-        fill="none"
-        stroke="#d8b56a"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeDasharray="0.01 6.6"
-      />
-      <g transform="translate(600 190)">
+      <g mask="url(#qj-fall)" fill="none" stroke="#b08434" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.01 5.6">
+        <path d={LEFT} />
+        <path d={RIGHT} />
+      </g>
+      <g transform="translate(300 318)">
         <g className="qj-pendant">
-          <circle className="qj-halo" cx="0" cy={CY} r={R * 2} fill="url(#qj-halo)" />
-          <ellipse cx="0" cy="9" rx="4.6" ry="9.5" fill="none" stroke="#d8b56a" strokeWidth="2.4" />
-          <circle cx="0" cy={CY} r={R + 4.5} fill="#2a0818" stroke="#d8b56a" strokeWidth="2.6" />
-          <g ref={stone} stroke="rgba(60,20,40,0.28)" strokeWidth="0.5" strokeLinejoin="round">
+          <ellipse cx="0" cy="10" rx="5" ry="10.5" fill="none" stroke="url(#qj-gold)" strokeWidth="2.8" />
+          <circle cx="0" cy={CY} r={R + 5} fill="#f6f1e2" stroke="url(#qj-gold)" strokeWidth="3.4" />
+          <g ref={stone} stroke="rgba(3,40,30,0.3)" strokeWidth="0.5" strokeLinejoin="round">
             {FACETS.map((f) => (
               <polygon key={f.i} points={f.pts} fill={shade(f, REST)} />
             ))}
